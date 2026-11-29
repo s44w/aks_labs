@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Offline retail</title>
+    <meta charset="UTF-8"/>
+</h:head>
+<h:body>
+    <h1>Offline retail</h1>
+    <h:messages/>
+
+    <h2>Магазины</h2>
+    <h:form>
+        <h:inputHidden value="#{retailBean.storeId}"/>
+        Название: <h:inputText value="#{retailBean.storeName}" required="true" maxlength="120"/>
+        Адрес: <h:inputText value="#{retailBean.storeAddress}" maxlength="240"/>
+        Телефон: <h:inputText value="#{retailBean.storePhone}" maxlength="40"/>
+        <h:commandButton value="Сохранить магазин" action="#{retailBean.saveStore}"/>
+        <h:commandButton value="Очистить" action="#{retailBean.resetStore}" immediate="true"/>
+        <h:dataTable value="#{retailBean.stores}" var="store" border="1">
+            <h:column><f:facet name="header">Название</f:facet>#{store.name}</h:column>
+            <h:column><f:facet name="header">Адрес</f:facet>#{store.address}</h:column>
+            <h:column><f:facet name="header">Телефон</f:facet>#{store.phone}</h:column>
+            <h:column>
+                <h:commandButton value="Изменить" action="#{retailBean.editStore(store)}" immediate="true"/>
+                <h:commandButton value="Удалить" action="#{retailBean.deleteStore(store.id)}" immediate="true"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h2>Товары</h2>
+    <h:form>
+        <h:inputHidden value="#{retailBean.itemId}"/>
+        Название: <h:inputText value="#{retailBean.itemName}" required="true" maxlength="160"/>
+        Артикул: <h:inputText value="#{retailBean.itemSku}" required="true" maxlength="40"/>
+        Категория: <h:inputText value="#{retailBean.itemCategory}" maxlength="100"/>
+        <h:commandButton value="Сохранить товар" action="#{retailBean.saveItem}"/>
+        <h:commandButton value="Очистить" action="#{retailBean.resetItem}" immediate="true"/>
+        <h:dataTable value="#{retailBean.items}" var="item" border="1">
+            <h:column><f:facet name="header">Название</f:facet>#{item.name}</h:column>
+            <h:column><f:facet name="header">Артикул</f:facet>#{item.sku}</h:column>
+            <h:column><f:facet name="header">Категория</f:facet>#{item.category}</h:column>
+            <h:column>
+                <h:commandButton value="Изменить" action="#{retailBean.editItem(item)}" immediate="true"/>
+                <h:commandButton value="Удалить" action="#{retailBean.deleteItem(item.id)}" immediate="true"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h2>Товар в магазине</h2>
+    <h:form>
+        <h:inputHidden value="#{retailBean.inventoryId}"/>
+        Магазин:
+        <h:selectOneMenu value="#{retailBean.inventoryStoreId}" required="true">
+            <f:selectItem itemLabel="Выберите магазин" itemValue="" noSelectionOption="true"/>
+            <f:selectItems value="#{retailBean.stores}" var="store" itemValue="#{store.id}" itemLabel="#{store.name}"/>
+        </h:selectOneMenu>
+        Товар:
+        <h:selectOneMenu value="#{retailBean.inventoryItemId}" required="true">
+            <f:selectItem itemLabel="Выберите товар" itemValue="" noSelectionOption="true"/>
+            <f:selectItems value="#{retailBean.items}" var="item" itemValue="#{item.id}" itemLabel="#{item.name} (#{item.sku})"/>
+        </h:selectOneMenu>
+        Количество: <h:inputText value="#{retailBean.quantity}" required="true"/>
+        Цена: <h:inputText value="#{retailBean.unitPrice}" required="true"/>
+        <h:commandButton value="Сохранить остаток" action="#{retailBean.saveInventory}"/>
+        <h:commandButton value="Очистить" action="#{retailBean.resetInventory}" immediate="true"/>
+        <h:dataTable value="#{retailBean.inventory}" var="entry" border="1">
+            <h:column><f:facet name="header">Магазин</f:facet>#{entry.store.name}</h:column>
+            <h:column><f:facet name="header">Товар</f:facet>#{entry.item.name}</h:column>
+            <h:column><f:facet name="header">Количество</f:facet>#{entry.quantity}</h:column>
+            <h:column><f:facet name="header">Цена</f:facet>#{entry.unitPrice}</h:column>
+            <h:column>
+                <h:commandButton value="Изменить" action="#{retailBean.editInventory(entry)}" immediate="true"/>
+                <h:commandButton value="Удалить" action="#{retailBean.deleteInventory(entry.id)}" immediate="true"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+</h:body>
+</html>
