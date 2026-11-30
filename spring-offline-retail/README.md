@@ -1,11 +1,21 @@
-ЛР2. Spring Boot, магазины, товары и остатки.
+# ЛР2 — Spring Boot
 
-Создать базу offline_retail_spring и выполнить database.sql. Пароль PostgreSQL указать в .runtime/local.properties: spring.datasource.password=...
+Нужны JDK 21, Maven и PostgreSQL. `java -version` и `mvn -version` должны показывать Java 21.
 
-Запуск из этой папки в PowerShell:
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+1. Создайте базу `offline_retail_spring` и выполните в ней `database.sql` через pgAdmin.
+2. Создайте файл `.runtime/local.properties` в этой папке:
+
+```properties
+spring.datasource.password=пароль_postgres
+```
+
+По умолчанию подключение идёт к PostgreSQL на `localhost:5432` под пользователем `postgres`. Если у вас другие адрес или логин, измените `src/main/resources/application.properties`.
+
+Запуск из папки `spring-offline-retail`:
+
+```powershell
 mvn package
 java -jar target\spring-offline-retail-1.0-SNAPSHOT.jar
+```
 
-Открыть http://localhost:8081/ и попробовать добавить, изменить и удалить запись.
+Откройте http://localhost:8081/ . Для проверки добавьте, измените и удалите магазин, товар или остаток.
