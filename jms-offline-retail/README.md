@@ -16,11 +16,11 @@ Artemis запускается внутри приложения. Тема и д
 spring.datasource.password=...
 spring.mail.username=...@gmail.com
 spring.mail.password=...
-lab.mail.from=...@gmail.com
 lab.mail.to=...@gmail.com
 ```
 
 Для Gmail нужен включенный двухэтапный вход и пароль приложения Google. Обычный пароль от Gmail не подходит.
+Без пароля приложение и журнал изменений работают, но уведомление о низком остатке не сможет отправиться.
 
 В PowerShell из этой папки:
 

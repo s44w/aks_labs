@@ -5,12 +5,14 @@ import jakarta.jms.JMSException;
 import jakarta.jms.Message;
 import jakarta.jms.TextMessage;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnProperty(name = "spring.mail.password")
 public class NotificationListener {
     private final ObjectMapper mapper;
     private final JavaMailSender mailSender;
@@ -18,7 +20,7 @@ public class NotificationListener {
     private final String to;
 
     public NotificationListener(ObjectMapper mapper, JavaMailSender mailSender,
-                                @Value("${lab.mail.from:}") String from,
+                                @Value("${spring.mail.username:}") String from,
                                 @Value("${lab.mail.to:}") String to) {
         this.mapper = mapper;
         this.mailSender = mailSender;
@@ -31,7 +33,7 @@ public class NotificationListener {
         if (!(message instanceof TextMessage text)) throw new IllegalArgumentException("Expected TextMessage");
         ChangeEvent event = ChangeEvent.parse(mapper, text.getText());
         if (!"InventoryEntry".equals(event.entityType()) || "DELETE".equals(event.operation())
-                || event.quantity() == null || event.quantity() > 3) return;
+                || event.quantity() > 3) return;
         if (from.isBlank() || to.isBlank()) throw new IllegalStateException("Mail addresses are not configured");
         SimpleMailMessage mail = new SimpleMailMessage();
         mail.setFrom(from);
