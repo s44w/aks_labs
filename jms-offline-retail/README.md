@@ -1,11 +1,24 @@
-ЛР4. JMS, Artemis, аудит изменений и письма при остатке 3 или меньше.
+# ЛР4 — JMS
 
-База общая с ЛР2 и ЛР3: offline_retail_spring. Выполнить database.sql. В .runtime/local.properties указать spring.datasource.password, spring.mail.username, spring.mail.password и lab.mail.to. Для Gmail нужен пароль приложения. Без него аудит работает, письма не отправляются.
+Нужны JDK 21, Maven и PostgreSQL. `java -version` и `mvn -version` должны показывать Java 21. Отдельно устанавливать Artemis не нужно: он запускается вместе с приложением.
 
-Запуск из этой папки в PowerShell:
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+1. Создайте базу `offline_retail_spring` и выполните в ней `database.sql` через pgAdmin. Если база осталась после ЛР2/ЛР3, просто выполните скрипт повторно: он добавит таблицу `change_log`.
+2. Создайте файл `.runtime/local.properties` в этой папке:
+
+```properties
+spring.datasource.password=пароль_postgres
+spring.mail.username=адрес_отправителя@gmail.com
+spring.mail.password=пароль_приложения_google
+lab.mail.to=адрес_получателя@gmail.com
+```
+
+Для Gmail нужен пароль приложения Google, не обычный пароль аккаунта. Если пока нет почтовых данных, оставьте только строку PostgreSQL: журнал изменений будет работать, отправка писем — нет.
+
+Запуск из папки `jms-offline-retail`:
+
+```powershell
 mvn package
 java -jar target\jms-offline-retail-1.0-SNAPSHOT.jar
+```
 
-Открыть http://localhost:8083/ . Для проверки добавить остаток 5, изменить на 2 и посмотреть таблицу change_log в pgAdmin. При настроенной почте придёт письмо.
+Откройте http://localhost:8083/ . Добавьте магазин и товар, создайте остаток 5, затем измените его на 2. Изменения должны появиться в `change_log` (посмотреть в pgAdmin). При настроенной почте придёт письмо о низком остатке. REST API находится по адресам `/api/stores`, `/api/items`, `/api/inventory`.
