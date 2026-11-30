@@ -1,11 +1,21 @@
-ЛР3. REST для магазинов, товаров и остатков.
+# ЛР3 — REST
 
-База offline_retail_spring общая с ЛР2. Если базы нет, создать её и выполнить database.sql. Пароль PostgreSQL указать в .runtime/local.properties: spring.datasource.password=...
+Нужны JDK 21, Maven и PostgreSQL. `java -version` и `mvn -version` должны показывать Java 21.
 
-Запуск из этой папки в PowerShell:
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+1. Создайте базу `offline_retail_spring` и выполните в ней `database.sql` через pgAdmin. Если база уже создана для ЛР2, используйте её.
+2. Создайте файл `.runtime/local.properties` в этой папке:
+
+```properties
+spring.datasource.password=пароль_postgres
+```
+
+По умолчанию подключение идёт к PostgreSQL на `localhost:5432` под пользователем `postgres`. Если у вас другие адрес или логин, измените `src/main/resources/application.properties`.
+
+Запуск из папки `rest-offline-retail`:
+
+```powershell
 mvn package
 java -jar target\rest-offline-retail-1.0-SNAPSHOT.jar
+```
 
-Открыть http://localhost:8082/ . API: /api/stores, /api/items, /api/inventory. Работают GET, POST, PUT, DELETE; JSON и XML. Для проверки: http://localhost:8082/api/stores .
+Страница: http://localhost:8082/ . REST: `/api/stores`, `/api/items`, `/api/inventory`. Для списков используйте GET, для создания POST, для изменения PUT и для удаления DELETE с адресом вида `/api/stores/1`. Поддерживаются JSON и XML (`Accept: application/xml`). Для быстрой проверки откройте http://localhost:8082/api/stores .
