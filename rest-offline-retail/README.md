@@ -1,5 +1,7 @@
 # ЛР3 — REST
 
+JAX-RS — стандарт Jakarta EE, удобный для приложения на GlassFish. Здесь выбран Spring REST: ЛР2 уже использует Spring MVC и JPA, поэтому REST добавляется без смены платформы.
+
 Нужны JDK 21, Maven и PostgreSQL. `java -version` и `mvn -version` должны показывать Java 21.
 
 1. Создайте базу `offline_retail_spring` и выполните в ней `database.sql` через pgAdmin. Если база уже создана для ЛР2, используйте её.

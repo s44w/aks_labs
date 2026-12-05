@@ -6,13 +6,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
-import java.io.Serializable;
 
 @Entity
 @Table(name = "stores")
-public class Store implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+public class Store {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
