@@ -44,7 +44,7 @@ public class RetailService {
         store.setAddress(clean(form.getAddress()));
         store.setPhone(clean(form.getPhone()));
         Store saved = stores.save(store);
-        changes.publishAfterCommit(creating ? "INSERT" : "UPDATE", "Store", saved.getId(),
+        changes.queue(creating ? "INSERT" : "UPDATE", "Store", saved.getId(),
                 storeDetails(saved), null);
         return saved;
     }
@@ -54,10 +54,10 @@ public class RetailService {
         Store store = store(id);
         for (InventoryEntry entry : inventory.findByStoreId(id)) {
             inventory.delete(entry);
-            changes.publishAfterCommit("DELETE", "InventoryEntry", entry.getId(), inventoryDetails(entry), null);
+            changes.queue("DELETE", "InventoryEntry", entry.getId(), inventoryDetails(entry), null);
         }
         stores.delete(store);
-        changes.publishAfterCommit("DELETE", "Store", id, storeDetails(store), null);
+        changes.queue("DELETE", "Store", id, storeDetails(store), null);
     }
 
     @Transactional
@@ -68,7 +68,7 @@ public class RetailService {
         item.setSku(form.getSku().trim());
         item.setCategory(clean(form.getCategory()));
         Item saved = items.save(item);
-        changes.publishAfterCommit(creating ? "INSERT" : "UPDATE", "Item", saved.getId(),
+        changes.queue(creating ? "INSERT" : "UPDATE", "Item", saved.getId(),
                 itemDetails(saved), null);
         return saved;
     }
@@ -78,10 +78,10 @@ public class RetailService {
         Item item = item(id);
         for (InventoryEntry entry : inventory.findByItemId(id)) {
             inventory.delete(entry);
-            changes.publishAfterCommit("DELETE", "InventoryEntry", entry.getId(), inventoryDetails(entry), null);
+            changes.queue("DELETE", "InventoryEntry", entry.getId(), inventoryDetails(entry), null);
         }
         items.delete(item);
-        changes.publishAfterCommit("DELETE", "Item", id, itemDetails(item), null);
+        changes.queue("DELETE", "Item", id, itemDetails(item), null);
     }
 
     @Transactional
@@ -93,7 +93,7 @@ public class RetailService {
         entry.setQuantity(form.getQuantity());
         entry.setUnitPrice(form.getUnitPrice());
         InventoryEntry saved = inventory.save(entry);
-        changes.publishAfterCommit(creating ? "INSERT" : "UPDATE", "InventoryEntry", saved.getId(),
+        changes.queue(creating ? "INSERT" : "UPDATE", "InventoryEntry", saved.getId(),
                 inventoryDetails(saved), saved.getQuantity());
         return saved;
     }
@@ -102,7 +102,7 @@ public class RetailService {
     public void deleteInventory(Long id) {
         InventoryEntry entry = inventoryEntry(id);
         inventory.delete(entry);
-        changes.publishAfterCommit("DELETE", "InventoryEntry", id, inventoryDetails(entry), null);
+        changes.queue("DELETE", "InventoryEntry", id, inventoryDetails(entry), null);
     }
 
     private String storeDetails(Store store) {
