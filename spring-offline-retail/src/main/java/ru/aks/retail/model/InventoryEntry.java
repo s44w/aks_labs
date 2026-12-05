@@ -10,15 +10,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "store_items", uniqueConstraints =
         @UniqueConstraint(name = "uk_store_item", columnNames = {"store_id", "item_id"}))
-public class InventoryEntry implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+public class InventoryEntry {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
